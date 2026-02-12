@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validate Your Startup Idea in 60 Seconds | Xavier AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(99, 102, 241, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .content {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #818cf8;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge::before {
+            content: '🚀';
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            margin-bottom: 32px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .stats {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 1.05rem;
+            color: #cbd5e1;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInRight 0.8s ease-out;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #f093fb 50%, #f5576c 100%);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .card-title {
+            font-size: 1.75rem;
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .card-subtitle {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            font-size: 1rem;
+            color: #fff;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="email"]::placeholder {
+            color: #64748b;
+        }
+
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 40px;
+            animation: bounce 0.6s ease;
+        }
+
+        .success-title {
+            font-size: 1.75rem;
+            color: #fff;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .success-text {
+            color: #94a3b8;
+            margin-bottom: 32px;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .affiliate-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 18px 36px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(240, 147, 251, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(240, 147, 251, 0.6); }
+        }
+
+        .affiliate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(245, 87, 108, 0.4);
+        }
+
+        .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            color: #f87171;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            display: none;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .testimonial {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid #6366f1;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin-top: 32px;
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .testimonial-author {
+            margin-top: 12px;
+            font-style: normal;
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        .use-cases {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .use-case {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .use-case-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .use-case-title {
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .use-case-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+                text-align: center;
+            }
+
+            .subtitle {
+                text-align: center;
+            }
+
+            .stats {
+                justify-content: center;
+            }
+
+            .features {
+                max-width: 500px;
+                margin: 0 auto 40px;
+            }
+
+            .card {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .testimonial {
+                max-width: 500px;
+                margin: 32px auto 0;
+            }
+
+            .use-cases {
+                max-width: 500px;
+                margin: 24px auto 0;
+            }
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .float-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .urgency-bar {
+            background: linear-gradient(90deg, rgba(245, 87, 108, 0.2) 0%, rgba(240, 147, 251, 0.2) 100%);
+            border: 1px solid rgba(245, 87, 108, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #fda4af;
+        }
+
+        .urgency-bar::before {
+            content: '🔥';
+            font-size: 1.2rem;
+            animation: flicker 1.5s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .email-hint {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 6px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    
+    <div class="floating-elements" id="floating-elements"></div>
+
+    <div class="container">
+        <div class="content">
+            <div class="badge">For Founders & Entrepreneurs</div>
+            <h1>Turn Your <span class="gradient-text">Startup Idea</span> Into a Winning Strategy</h1>
+            <p class="subtitle">Whether you're sketching on a napkin or fine-tuning an existing business, get investor-ready market analysis, competitive positioning, and financial projections—instantly.</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">60s</span>
+                    <span class="stat-label">To First Deck</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">$50K+</span>
+                    <span class="stat-label">Saved on Consultants</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Startups Launched</span>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>Validate your idea with real market data and competitor analysis</span>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>Build pitch decks that actually get investor meetings</span>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>Spot gaps in your business model before you spend a dime</span>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>From side hustle to Series A—scales with your ambition</span>
+                </div>
+            </div>
+
+            <div class="use-cases">
+                <div class="use-case">
+                    <div class="use-case-icon">💡</div>
+                    <div class="use-case-title">New Ideas</div>
+                    <div class="use-case-desc">Test concepts fast</div>
+                </div>
+                <div class="use-case">
+                    <div class="use-case-icon">🚀</div>
+                    <div class="use-case-title">Early Stage</div>
+                    <div class="use-case-desc">Find product-market fit</div>
+                </div>
+                <div class="use-case">
+                    <div class="use-case-icon">📈</div>
+                    <div class="use-case-title">Growth</div>
+                    <div class="use-case-desc">Scale strategies</div>
+                </div>
+                <div class="use-case">
+                    <div class="use-case-icon">🔄</div>
+                    <div class="use-case-title">Pivot</div>
+                    <div class="use-case-desc">Reposition quickly</div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                "I had the idea, but Xavier AI gave me the strategy. Generated my entire pitch deck and competitive analysis in under a minute—landed my first angel investor a week later."
+                <div class="testimonial-author">
+                    Marcus Chen
+                    <div class="testimonial-role">Solo Founder, TechStart</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div id="form-container">
+                <div class="urgency-bar">
+                    Join 500+ founders who validated their ideas this week
+                </div>
+                
+                <div class="card-header">
+                    <h2 class="card-title">Start For Free</h2>
+                    <p class="card-subtitle">Get your first strategy deck + market analysis instantly</p>
+                </div>
+
+                <form id="email-form">
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="you@gmail.com or marc@startup.com" 
+                            required
+                            autocomplete="email"
+                        >
+                        <div class="email-hint">Personal or business email—whatever you check most</div>
+                        <div class="error-message" id="error-msg">
+                            Please enter a valid email address
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Get My Free Strategy Deck
+                        <span class="loading" id="loading"></span>
+                    </button>
+                </form>
+
+                <div class="trust-badges">
+                    <div class="trust-item">🔒 No Spam Ever</div>
+                    <div class="trust-item">✓ Free Forever Plan</div>
+                    <div class="trust-item">✓ Cancel Anytime</div>
+                </div>
+            </div>
+
+            <div class="success-message" id="success-message">
+                <div class="success-icon">🚀</div>
+                <h3 class="success-title">Your Strategy Awaits!</h3>
+                <p class="success-text">Check your inbox for instant access to Xavier AI. Your first investor-grade deck is just 60 seconds away.</p>
+                <a href="https://www.xavier.ai/?via=evoluxion" class="affiliate-btn" target="_blank" rel="noopener noreferrer">
+                    Launch Xavier AI Now →
+                </a>
+                <p style="margin-top: 20px; font-size: 0.9rem; color: #64748b;">
+                    Redirecting automatically in <span id="countdown">5</span> seconds...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating elements
+        const floatingContainer = document.getElementById('floating-elements');
+        const elements = ['◆', '○', '△', '□', '✦'];
+        for (let i = 0; i < 15; i++) 
